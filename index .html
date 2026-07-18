@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ខឹម ភារុន - Portfolio</title>
+    <style>
+        /* កំណត់ពណ៌ និងពន្លឺសម្រាប់ Theme ទាំងមូល */
+        :root {
+            --body-bg: #070b19;
+            --card-bg: rgba(15, 23, 42, 0.75);
+            --neon-cyan: #00f2fe;
+            --neon-pink: #ff416c;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+        /* Reset styles ឱ្យស្អាត */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Kantumruy Pro', 'Siemreap', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--body-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ពន្លឺ Neon ធំៗនៅផ្ទៃខាងក្រោយ (Background Glow) */
+        body::before, body::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            opacity: 0.4;
+        }
+        body::before {
+            top: -50px;
+            left: -50px;
+            background: linear-gradient(45deg, var(--neon-cyan), #4facfe);
+        }
+        body::after {
+            bottom: -50px;
+            right: -50px;
+            background: linear-gradient(45deg, var(--neon-pink), #ff4b2b);
+        }
+
+        /* ប្រអប់ Profile ធំ */
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6),
+                        0 0 50px rgba(0, 242, 254, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* ពេលដាក់កណ្តុរលើប្រអប់ វានឹងហោះឡើង និងបញ្ចេញពន្លឺ */
+        .profile-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 242, 254, 0.3);
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.8),
+                        0 0 40px rgba(0, 242, 254, 0.15);
+        }
+
+        /* រង្វង់រូបថត/Avatar */
+        .avatar-container {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 25px;
+        }
+
+        .avatar-main {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #1e293b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3.5rem;
+            border: 3px solid transparent;
+            background-image: linear-gradient(var(--card-bg), var(--card-bg)), linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.25);
+        }
+
+        /* ស្លាកសញ្ញា Single ដែលមានពន្លឺដកដង្ហើម (Pulse Animation) */
+        .status-tag {
+            position: absolute;
+            bottom: 5px;
+            right: -5px;
+            background: linear-gradient(135deg, #ff416c, #ff4b2b);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 15px rgba(255, 65, 108, 0.4);
+        }
+
+        /* ឈ្មោះ */
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ជំនាញ និងសាលា */
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--neon-cyan);
+            font-weight: 500;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* គោលបំណង/បំណងប្រាថ្នា */
+        .motto-box {
+            background: rgba(255, 65, 108, 0.06);
+            border-left: 4px solid var(--neon-pink);
+            padding: 15px;
+            border-radius: 0 16px 16px 0;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        /* ការរៀបចំប្រអប់ព័ត៌មានលម្អិត */
+        .info-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .info-card-item {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 14px;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        /* ពេលដាក់កណ្តុរលើប្រអប់ព័ត៌មាននីមួយៗ */
+        .info-card-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+
+        .info-card-item.full-row {
+            grid-column: span 2;
+        }
+
+        .info-label {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        /* ប៊ូតុងចុចឆែកមើលវេបសាយ (CSS ล้วน) */
+        .neon-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--neon-cyan), #4facfe);
+            color: #070b19;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 242, 254, 0.25);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* ពេលដាក់កណ្តុរលើប៊ូតុង វានឹងរីកធំ និងដូរពណ៌ភ្លឺខ្លាំង */
+        .neon-btn:hover {
+            background: linear-gradient(135deg, #4facfe, var(--neon-pink));
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(255, 65, 108, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .neon-btn:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="avatar-container">
+            <div class="avatar-main">👨‍💻</div>
+            <div class="status-tag">ឯកា / ច្បាស់លាស់</div>
+        </div>
+
+        <h1>ខឹម ភារុន</h1>
+        <div class="subtitle">ជំនាញ IT • សាកលវិទ្យាល័យវេស្ទឺន</div>
+
+        <div class="motto-box">
+            "ជីវិតឯកការ គ្មានស្នេហា តែប្រាថ្នាចង់បានចំណងស្នេហាមួយដែលច្បាស់លាស់ ពិតប្រាកដ និងមិនមានការបោកប្រាស់។"
+        </div>
+
+        <div class="info-container">
+            <div class="info-card-item">
+                <div class="info-label">ភេទ / អាយុ</div>
+                <div class="info-value">ប្រុស / ២១ ឆ្នាំ</div>
+            </div>
+            <div class="info-card-item">
+                <div class="info-label">កម្ពស់ខ្លួន</div>
+                <div class="info-value">១.៧១ ម៉ែត្រ</div>
+            </div>
+            <div class="info-card-item">
+                <div class="info-label">បច្ចុប្បន្ន</div>
+                <div class="info-value">ភ្នំពេញ (រៀនបន្ត)</div>
+            </div>
+            <div class="info-card-item">
+                <div class="info-label">ស្រុកកំណើត</div>
+                <div class="info-value">បាកាន, ពោធិ៍សាត់</div>
+            </div>
+            <div class="info-card-item full-row">
+                <div class="info-label">អាសយដ្ឋានស្រុកកំណើតលម្អិត</div>
+                <div class="info-value">ឃុំបឹងខ្នារ ស្រុកបាកាន ខេត្តពោធិ៍សាត់</div>
+            </div>
+        </div>
+
+        <a href="@phearunkhzin" target="_blank" class="neon-btn">
+            ចលនាចុចទីនេះ ដើម្បីទំនាក់ទំនង
+        </a>
+    </div>
+
+</body>
+</html>
